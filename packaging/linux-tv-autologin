@@ -1,0 +1,62 @@
+#!/bin/sh
+# Makes the machine start straight into the TV launcher, or stops it doing so.
+set -eu
+root=${LINUX_TV_ROOT:-}   # only used by the tests
+sddm=$root/etc/sddm.conf.d/linux-tv.conf
+lightdm=$root/etc/lightdm/lightdm.conf.d/90-linux-tv.conf
+gdm=$root/etc/gdm3/daemon.conf
+
+usage() { echo "Usage: sudo linux-tv-autologin enable USER | disable" >&2; exit 2; }
+say() { printf '%s\n' "$@"; }
+
+gdm_remove() {
+  if [ -f "$gdm" ] && grep -q '^# linux-tv start' "$gdm"; then
+    sed -i '/^# linux-tv start/,/^# linux-tv end/d' "$gdm"
+  fi
+}
+
+gdm_session() {
+  # GDM starts whichever session the account last used, so set that too
+  [ -z "$root" ] || return 0
+  busctl call org.freedesktop.Accounts "/org/freedesktop/Accounts/User$(id -u "$1")" \
+    org.freedesktop.Accounts.User SetSession s "$2"
+}
+
+[ $# -ge 1 ] || usage
+[ -n "$root" ] || [ "$(id -u)" = 0 ] || { echo "Run this with sudo." >&2; exit 1; }
+
+case $1 in
+enable)
+  [ $# = 2 ] || usage
+  user=$2
+  id "$user" >/dev/null 2>&1 || { echo "There is no user called $user." >&2; exit 1; }
+  manager=$(basename "$(cat "$root/etc/X11/default-display-manager" 2>/dev/null || echo none)")
+  case $manager in
+  sddm)
+    mkdir -p "$(dirname "$sddm")"
+    say '[Autologin]' "User=$user" 'Session=linux-tv.desktop' > "$sddm" ;;
+  lightdm)
+    mkdir -p "$(dirname "$lightdm")"
+    say '[Seat:*]' "autologin-user=$user" 'autologin-session=linux-tv' > "$lightdm" ;;
+  gdm3)
+    gdm_remove
+    if grep -Eq '^[[:space:]]*AutomaticLogin' "$gdm"; then
+      echo "$gdm already sets automatic login. Remove its AutomaticLogin lines, then run this again." >&2
+      exit 1
+    fi
+    grep -q '^\[daemon\]' "$gdm" || { echo "$gdm has no [daemon] section." >&2; exit 1; }
+    sed -i "/^\[daemon\]/a # linux-tv start\nAutomaticLoginEnable=true\nAutomaticLogin=$user\n# linux-tv end" "$gdm"
+    gdm_session "$user" linux-tv
+    echo "If you later choose another session on the login screen, GDM remembers it. Run this again to go back to TV." ;;
+  *)
+    echo "This machine's login screen ($manager) isn't one this tool knows. Choose TV on the login screen instead." >&2
+    exit 1 ;;
+  esac
+  echo "From the next restart, the TV launcher starts as $user without asking for a password." ;;
+disable)
+  [ $# = 1 ] || usage
+  rm -f "$sddm" "$lightdm"
+  gdm_remove
+  echo "The login screen will appear again from the next restart." ;;
+*) usage ;;
+esac

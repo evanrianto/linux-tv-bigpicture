@@ -1,0 +1,3 @@
+#!/bin/sh
+export PYTHONPATH="/usr/share/linux-tv${PYTHONPATH:+:$PYTHONPATH}"
+exec python3 -P -m linux_tv "$@"

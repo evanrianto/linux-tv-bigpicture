@@ -1,0 +1,24 @@
+browser_args = ["--autoplay-policy=no-user-gesture-required"]
+[[service]]
+name = "Alpha"
+url = "http://localhost:8000/?name=Alpha"
+color = "#b20710"
+icon = "netflix"
+[[service]]
+name = "Beta"
+url = "http://localhost:8000/?name=Beta&wait=1"
+color = "#0d3c94"
+icon = "disneyplus"
+[[service]]
+name = "Music"
+url = "http://localhost:8000/?name=Music"
+color = "#1db954"
+text = "#000000"
+icon = "spotify"
+on_home = "keep"
+[[service]]
+name = "Broken"
+command = ["/bin/false"]
+[[service]]
+name = "Native"
+command = ["mpv", "--force-window=yes", "--idle", "--no-config", "--vo=wlshm"]

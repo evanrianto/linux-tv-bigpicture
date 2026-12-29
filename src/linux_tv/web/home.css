@@ -1,0 +1,43 @@
+@font-face { font-family: Archivo; src: url(Archivo.ttf); font-weight: 100 900; font-stretch: 62% 125%; }
+
+/* 1rem is 20px on a 1080p TV, and follows the size of the screen */
+:root { --size: 1; --move: 240ms; --ease: cubic-bezier(.2, .8, .2, 1); font-size: calc(min(1.85vh, 1.04vw) * var(--size)); }
+* { box-sizing: border-box; margin: 0; }
+html, body { background: #000; }
+body { height: 100vh; overflow: hidden; color: #fff; font-family: Archivo, sans-serif; user-select: none; cursor: default; }
+button { font: inherit; color: inherit; background: none; border: 0; text-align: left; cursor: inherit; }
+button:focus { outline: none; }
+
+#wall { position: absolute; inset: 0 0 5.5rem; display: flex; flex-direction: column; }
+.row { flex: 1 1 0; display: flex; min-height: 0; transition: flex-grow var(--move) var(--ease); }
+.row.focus { flex-grow: 1.5; }
+.tile { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; background: var(--color); color: var(--text); transition: flex-grow var(--move) var(--ease); }
+.tile.focus { flex-grow: 2.1; }
+.tile::after { content: ""; position: absolute; inset: 0; background: #000; opacity: .38; transition: opacity var(--move) linear; pointer-events: none; }
+.tile.focus::after { opacity: 0; }
+.tile .icon { position: absolute; left: 1.6rem; top: 1.8rem; transform-origin: left top; transition: transform var(--move) var(--ease); }
+.tile.focus .icon { transform: scale(1.75); }
+.tile .name { position: absolute; left: 1.6rem; bottom: 1.4rem; font-size: 2.6rem; font-weight: 700; font-stretch: 75%; white-space: nowrap;
+  transform-origin: left bottom; transition: transform var(--move) var(--ease), font-stretch var(--move) var(--ease); }
+.tile.focus .name { transform: scale(1.75); font-stretch: 100%; }
+.tile .open { position: absolute; right: 1.6rem; top: 1.6rem; font-size: 1.5rem; font-weight: 600; opacity: 0; }
+.tile.focus.running .open { opacity: 1; }
+
+/* one-color icons take the color of the text; the viewer's own images keep theirs */
+.icon { width: var(--w); height: var(--h); }
+.icon.mask { background: currentColor; mask: var(--src) center / 100% 100% no-repeat; }
+.icon.image { background: var(--src) center / contain no-repeat; }
+
+footer { position: absolute; left: 1.6rem; right: .3rem; bottom: 0; height: 5.5rem; display: flex; align-items: center; gap: 1rem; }
+#clock { font-size: 2.2rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#notice { flex: 1; min-width: 0; padding: 0 1.5rem; font-size: 1.4rem; line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+footer button { flex: none; font-size: 1.5rem; font-weight: 500; padding: .55rem 1.3rem; border-radius: 2rem; }
+footer button.focus { background: #fff; color: #000; }
+
+#stage { position: fixed; inset: 0; background: var(--color); color: var(--text); display: grid; place-content: center; justify-items: center; text-align: center; gap: 1.6rem; }
+#stage[hidden] { display: none; }
+#stage .icon { zoom: 2; }
+#stage h1 { font-size: 4rem; font-weight: 700; }
+#stage p { font-size: 1.7rem; }
+
+@media (prefers-reduced-motion: reduce) { *, *::after { transition-duration: 1ms !important; } }

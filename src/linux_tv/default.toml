@@ -1,0 +1,93 @@
+# Settings for the TV launcher.
+#
+# Your copy lives at ~/.config/linux-tv/settings.toml. Changes to services and
+# text_size show up the next time you return Home. The other settings apply the
+# next time the launcher session starts.
+
+# Any of these keys returns Home from a service. Super_L is the left Windows key.
+# To find a key's name, run "wev" (from the Debian package of the same name).
+home_keys = ["Super_L", "XF86HomePage"]
+
+# Size of the text on Home. 1.0 is normal, 1.3 is very large.
+text_size = 1.0
+
+# How much to enlarge everything, services included. "auto" suits most TVs:
+# 1 on a 1080p screen and 2 on a 4K one. Try 1.25 if websites look small.
+scale = "auto"
+
+# Leave empty to use Google Chrome, or Chromium if Chrome isn't installed.
+# Most services need Google Chrome to play video.
+browser = ""
+
+# Extra options for the browser windows that show services.
+browser_args = []
+
+# One block per service, in the order they appear on Home.
+#
+#   name     shown on the tile
+#   url      the page to open
+#   command  a program to start instead of a url, such as ["spotify"]
+#   color    background of the tile
+#   text     color of the name and icon
+#   icon     a built-in icon name, or the full path of your own image
+#   on_home  what happens when you return Home:
+#              "pause" pauses it and closes it when you open another service
+#              "keep"  leaves it playing in the background
+#   hidden   true removes the tile without deleting the block
+
+[[service]]
+name = "Netflix"
+url = "https://www.netflix.com/"
+color = "#b20710"
+text = "#ffffff"
+icon = "netflix"
+
+[[service]]
+name = "Disney+"
+url = "https://www.disneyplus.com/"
+color = "#0d3c94"
+text = "#ffffff"
+icon = "disneyplus"
+
+[[service]]
+name = "YouTube"
+url = "https://www.youtube.com/"
+color = "#f3f3f1"
+text = "#b8001b"
+icon = "youtube"
+
+[[service]]
+name = "Prime Video"
+url = "https://www.primevideo.com/"
+color = "#0a6eb4"
+text = "#ffffff"
+icon = "primevideo"
+
+[[service]]
+name = "HBO Max"
+url = "https://play.hbomax.com/"
+color = "#4a22c4"
+text = "#ffffff"
+icon = "hbomax"
+
+[[service]]
+name = "Apple TV+"
+url = "https://tv.apple.com/"
+color = "#c6cad0"
+text = "#000000"
+icon = "appletv"
+
+[[service]]
+name = "Crunchyroll"
+url = "https://www.crunchyroll.com/"
+color = "#f47521"
+text = "#000000"
+icon = "crunchyroll"
+
+[[service]]
+name = "Spotify"
+url = "https://open.spotify.com/"
+color = "#1db954"
+text = "#000000"
+icon = "spotify"
+on_home = "keep"

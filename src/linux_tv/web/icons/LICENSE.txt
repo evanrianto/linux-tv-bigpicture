@@ -1,0 +1,8 @@
+disneyplus.svg is from Custom Brand Icons (MIT License).
+https://github.com/elax46/custom-brand-icons
+
+The others are from Simple Icons (CC0 1.0).
+https://github.com/simple-icons/simple-icons
+
+Each was cropped to its own edges. The marks belong to their owners, who have
+no connection with this project.

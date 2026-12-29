@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=TV
+Comment=Watch streaming services from the sofa
+Exec=/usr/bin/linux-tv session
+TryExec=/usr/bin/linux-tv
+Type=Application
+DesktopNames=sway

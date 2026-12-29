@@ -1,0 +1,4 @@
+#!/bin/sh
+set -e
+# don't leave the machine trying to start a session that is gone
+if [ "$1" = remove ]; then linux-tv-autologin disable >/dev/null || true; fi
